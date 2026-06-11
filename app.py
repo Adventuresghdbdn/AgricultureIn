@@ -6,12 +6,13 @@ import joblib
 import plotly.express as px
 
 st.set_page_config(page_title="Crop Yield Prediction", layout="wide")
+BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 # ------------------ SAFE MODEL LOAD ------------------
 @st.cache_resource
 def load_model():
     try:
-        model_path = os.path.join(os.path.dirname(__file__), "pipeline.pkl")
+        model_path = os.path.join(BASE_DIR, "pipeline.pkl")
         return joblib.load(model_path)
     except Exception as e:
         st.error(f"Model load error: {e}")
